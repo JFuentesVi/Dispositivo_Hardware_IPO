@@ -1,26 +1,74 @@
-/* Colores */
+/* Reset y optimizaciones básicas */
+* {
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* Skip link para accesibilidad */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-enlace);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 1001;
+  border-radius: 0 0 4px 4px;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid var(--color-enlace-hover);
+  outline-offset: 2px;
+}
+
+/* Colores - Tema Claro (Sepia) - WCAG AAA Compliant */
 :root {
-  --color-marron: #EBE1D2;
-  --color-sepia: #F5ECD8; 
-  --color-negro: #000000; 
+  --color-fondo-principal: #F5ECD8; /* Sepia claro */
+  --color-fondo-secundario: #E6D5B7; /* Sepia más oscuro para header/footer */
+  --color-texto-principal: #2C1810; /* Marrón muy oscuro para máximo contraste */
+  --color-texto-secundario: #3D2317; /* Alternativa para textos secundarios */
+  --color-enlace: #6B2C91; /* Púrpura oscuro para enlaces - contraste 7:1 */
+  --color-enlace-hover: #4A1B63; /* Púrpura más oscuro para hover */
+  --color-acento: #8B4513; /* Marrón rojizo para acentos */
+}
+
+/* Colores - Tema Oscuro - WCAG AAA Compliant */
+[data-theme="dark"] {
+  --color-fondo-principal: #1A1611; /* Sepia muy oscuro */
+  --color-fondo-secundario: #2C2419; /* Sepia oscuro para header/footer */
+  --color-texto-principal: #F0E6D2; /* Sepia muy claro para texto */
+  --color-texto-secundario: #E6D5B7; /* Sepia claro para textos secundarios */
+  --color-enlace: #B794F6; /* Púrpura claro para enlaces - contraste 7:1 */
+  --color-enlace-hover: #D6BCFA; /* Púrpura más claro para hover */
+  --color-acento: #DEB887; /* Beige claro para acentos */
 }
 
 /* Cabecera */
 header {
-  background-color: var(--color-marron);
-  color: var(--color-negro);
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto-principal);
   display: flex;
   justify-content: space-around;
   padding: 20px 50px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-header h1 img {
+header div img {
   width: auto;
   height: 50px;
 }
 
-h1#titulo {
+#titulo {
   font-size: 50px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 nav#principal ul  {
@@ -37,16 +85,37 @@ nav#principal li  {
 }
 
 nav#principal a {
-  color: var(--color-negro);
-  text-decoration-color: #8a4476;
+  color: var(--color-texto-principal);
+  text-decoration-color: var(--color-enlace);
+  transition: all 0.3s ease;
+}
+
+nav#principal a:hover,
+nav#principal a:focus {
+  color: var(--color-enlace);
+  text-decoration-color: var(--color-enlace-hover);
+}
+
+/* Mejorar accesibilidad de enlaces */
+a {
+  color: var(--color-enlace);
+  transition: color 0.3s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--color-enlace-hover);
+  outline: 2px solid var(--color-enlace);
+  outline-offset: 2px;
 }
 
 /* Cuerpo y contenido principal */
 body {
-  background-color: var(--color-sepia);
-  color: var(--color-negro);
+  background-color: var(--color-fondo-principal);
+  color: var(--color-texto-principal);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 main {
@@ -75,11 +144,141 @@ img {
 
 /* Pie de página */
 footer {
-  background-color: var(--color-marron);
+  background-color: var(--color-fondo-secundario);
   padding: 25px 5%;
   font-size: 16px;
+  transition: background-color 0.3s ease;
 }
 
 footer p {
-  color: var(--color-negro);
+  color: var(--color-texto-principal);
+}
+
+/* Toggle de modo oscuro */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: none;
+  border: 2px solid var(--color-enlace);
+  border-radius: 25px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-enlace);
+  background-color: var(--color-fondo-principal);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+  background-color: var(--color-enlace);
+  color: var(--color-fondo-principal);
+  outline: 2px solid var(--color-enlace-hover);
+  outline-offset: 2px;
+  transform: scale(1.05);
+}
+
+.theme-toggle .icon {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .icon {
+  transform: rotate(180deg);
+}
+
+/* Estilos para imágenes en modo oscuro */
+[data-theme="dark"] img {
+  filter: brightness(0.9) contrast(1.1);
+  transition: filter 0.3s ease;
+}
+
+/* Mejorar contraste de figcaption */
+figcaption {
+  margin: 5px;
+  font-size: 16px;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+/* Media queries para responsividad */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px;
+    text-align: center;
+  }
+  
+  #titulo {
+    font-size: 35px;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+  
+  nav#principal ul {
+    margin-top: 0;
+    justify-content: center;
+  }
+  
+  main {
+    margin: 20px 5%;
+    font-size: 18px;
+  }
+  
+  img {
+    height: auto;
+    max-width: 100%;
+  }
+  
+  .theme-toggle {
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  #titulo {
+    font-size: 28px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  header div img {
+    height: 40px;
+  }
+  
+  nav#principal li {
+    font-size: 18px;
+    margin: 3px;
+  }
+  
+  main {
+    margin: 15px 3%;
+    font-size: 16px;
+  }
+  
+  footer {
+    padding: 20px 3%;
+    font-size: 14px;
+  }
+  
+  .theme-toggle {
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  
+  .theme-toggle .icon {
+    font-size: 14px;
+  }
 }
